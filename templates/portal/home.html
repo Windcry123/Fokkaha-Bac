@@ -1,6 +1,36 @@
 {% extends 'portal/base.html' %}
 {% load static %}
 {% block content %}
+<template id="fokkaha-intro-template">
+  <section id="intro-overlay" dir="rtl" role="dialog" aria-modal="true" aria-label="مقدمة فكّها بكالوريا">
+    <button class="intro-skip" type="button">تخطي ⏭</button>
+    <div class="intro-timer" dir="ltr" aria-label="الوقت المنقضي"><span>00</span> / 20 <span dir="rtl">ث</span></div>
+    <div class="scene" aria-hidden="true">
+      <svg class="intro-beams" viewBox="0 0 340 340" fill="none" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="intro-beam-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="intro-outgoing" filter="url(#intro-beam-glow)">
+          <path pathLength="1" d="M170 150 L62 55"/><path pathLength="1" d="M170 150 L278 55"/><path pathLength="1" d="M170 150 L62 220"/><path pathLength="1" d="M170 150 L278 220"/><path pathLength="1" d="M170 150 L170 294"/>
+        </g>
+        <g class="intro-incoming" filter="url(#intro-beam-glow)">
+          <path pathLength="1" d="M62 55 L170 294"/><path pathLength="1" d="M278 55 L170 294"/><path pathLength="1" d="M62 220 L170 294"/><path pathLength="1" d="M278 220 L170 294"/>
+        </g>
+      </svg>
+      <div class="intro-orb intro-main">بكالوريا</div>
+      <div class="intro-orb intro-subject intro-code">برمجة</div>
+      <div class="intro-orb intro-subject intro-english">إنجليزي</div>
+      <div class="intro-orb intro-subject intro-arabic">عربي</div>
+      <div class="intro-orb intro-subject intro-history">تاريخ</div>
+      <div class="intro-orb intro-student">طالب</div>
+      <div class="intro-orb intro-core">فكّها</div>
+    </div>
+    <div class="intro-shockwave" aria-hidden="true"></div>
+    <div class="intro-flash" aria-hidden="true"></div>
+    <p class="intro-caption" aria-live="polite"></p>
+    <div class="intro-progress" aria-hidden="true"><span></span></div>
+  </section>
+</template>
 <section class="home-hero">
   <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
   <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
@@ -80,4 +110,4 @@
   <div class="row g-3">{% for post in posts %}<div class="col-md-4"><article class="mini-post"><div class="post-author"><span class="avatar">{{ post.author.first_name|default:post.author.username|slice:':1' }}</span><div><b>{{ post.author.first_name|default:'طالب' }}</b><small>{{ post.created_at|date:'j F' }}</small></div></div><p>{{ post.body|truncatechars:150 }}</p><span class="post-meta">{{ post.comments.count }} تعليق</span></article></div>{% endfor %}</div>
 </div></section>{% endif %}
 {% endblock %}
-{% block scripts %}<script src="{% static 'portal/home-interaction.js' %}" defer></script>{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'portal/intro.css' %}"><script src="{% static 'portal/intro.js' %}" defer></script><script src="{% static 'portal/home-interaction.js' %}" defer></script>{% endblock %}

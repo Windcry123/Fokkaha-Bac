@@ -1,0 +1,124 @@
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 50% 43%, #111827 0%, #090f1d 48%, #05070d 100%);
+  color: #f0fdfa;
+  font-family: Tahoma, Arial, sans-serif;
+  opacity: 1;
+}
+#intro-overlay *, #intro-overlay *::before, #intro-overlay *::after { box-sizing: border-box; }
+#intro-overlay .intro-skip, #intro-overlay .intro-timer {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  z-index: 4;
+  padding: 9px 16px;
+  border: 1px solid #39645d;
+  border-radius: 999px;
+  background: #101e26;
+  color: #d1fae5;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#intro-overlay .intro-skip { left: max(18px, env(safe-area-inset-left)); cursor: pointer; }
+#intro-overlay .intro-skip:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+#intro-overlay .intro-timer { right: max(18px, env(safe-area-inset-right)); font-variant-numeric: tabular-nums; }
+#intro-overlay .scene {
+  position: relative;
+  width: min(340px, 92vw, calc(100vh - 170px));
+  width: min(340px, 92vw, calc(100dvh - 170px));
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+#intro-overlay .intro-beams { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#intro-overlay .intro-beams g { opacity: 0; }
+#intro-overlay .intro-beams path {
+  fill: none;
+  stroke: #6ee7b7;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+#intro-overlay .intro-incoming path { stroke: #a7f3d0; stroke-width: 2.5; }
+#intro-overlay .intro-orb {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  border: 1px solid #527b91;
+  background: radial-gradient(circle at 30% 22%, #426479, #172b40 55%, #0b1424);
+  box-shadow: inset 0 1px 8px #b9e8ff42, 0 0 20px #38bdf833;
+  color: #f0fdfa;
+  font-weight: 700;
+  font-size: clamp(11px, 3.5vw, 15px);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) scale(var(--orb-scale, 1)) translateX(var(--shake, 0px));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+#intro-overlay .intro-main, #intro-overlay .intro-core {
+  left: 50%;
+  top: 44.1176%;
+  --orb-size: 28%;
+  font-size: clamp(14px, 4.5vw, 21px);
+}
+#intro-overlay .intro-main { border-color: #c9ab65; box-shadow: inset 0 1px 10px #fef3c766, 0 0 36px #d4af3755; }
+#intro-overlay .intro-subject { --orb-size: 21%; }
+#intro-overlay .intro-code { left: 18.2353%; top: 16.1765%; }
+#intro-overlay .intro-english { left: 81.7647%; top: 16.1765%; }
+#intro-overlay .intro-arabic { left: 18.2353%; top: 64.7059%; }
+#intro-overlay .intro-history { left: 81.7647%; top: 64.7059%; }
+#intro-overlay .intro-student {
+  --orb-size: 21%;
+  left: 50%;
+  top: 86.4706%;
+  border-color: #a5f3d0;
+}
+#intro-overlay .intro-core {
+  z-index: 2;
+  border-color: #a7f3d0;
+  background: radial-gradient(circle at 30% 22%, #a7f3d0, #059669 48%, #064e3b);
+  box-shadow: inset 0 1px 12px #ecfdf5aa, 0 0 30px #10b981, 0 0 65px #05966988;
+}
+#intro-overlay .intro-caption {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  width: 90%;
+  margin: 0;
+  text-align: center;
+  color: #c5ddd7;
+  font-size: clamp(14px, 3.8vw, 19px);
+  line-height: 1.6;
+}
+#intro-overlay .intro-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: #12332d; }
+#intro-overlay .intro-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #059669, #a7f3d0); transform: scaleX(0); transform-origin: left center; }
+#intro-overlay .intro-shockwave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(35vw, 180px);
+  aspect-ratio: 1;
+  border: 3px solid #d1fae5;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #34d399, inset 0 0 20px #34d399;
+  opacity: 0;
+  pointer-events: none;
+}
+#intro-overlay .intro-flash { position: absolute; inset: 0; background: radial-gradient(ellipse, #fff, #a7f3d0 35%, #10b981 85%); opacity: 0; pointer-events: none; }
+@media (max-height: 440px) {
+  #intro-overlay .intro-caption { bottom: 12px; font-size: 13px; }
+  #intro-overlay .intro-skip, #intro-overlay .intro-timer { top: 8px; padding: 5px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro-overlay { display: none; }
+}
